@@ -236,13 +236,13 @@ export default function RegisterPage() {
                 />
                 <span className="text-xs text-zinc-400">
                   Saya menyetujui{' '}
-                  <a href="#" className="text-amber-400 hover:text-amber-300">
+                  <Link href="/terms" className="text-amber-400 hover:text-amber-300">
                     Syarat dan Ketentuan
-                  </a>{' '}
+                  </Link>{' '}
                   dan{' '}
-                  <a href="#" className="text-amber-400 hover:text-amber-300">
+                  <Link href="/privacy" className="text-amber-400 hover:text-amber-300">
                     Kebijakan Privasi
-                  </a>
+                  </Link>
                 </span>
               </label>
               {errors.terms && <p className="text-red-400 text-xs mt-1">{errors.terms}</p>}

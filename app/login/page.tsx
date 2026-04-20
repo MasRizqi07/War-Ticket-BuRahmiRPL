@@ -88,9 +88,13 @@ export default function LoginPage() {
 
             {/* Forgot Password Link */}
             <div className="text-right">
-              <Link href="#" className="text-xs text-amber-400 hover:text-amber-300 transition-colors">
+              <button
+                type="button"
+                onClick={() => alert('Fitur reset password akan segera hadir! (Demo mode)')}
+                className="text-xs text-amber-400 hover:text-amber-300 transition-colors"
+              >
                 Lupa Password?
-              </Link>
+              </button>
             </div>
 
             {/* Submit Button */}
