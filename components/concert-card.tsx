@@ -11,7 +11,7 @@ export function ConcertCard({ concert }: ConcertCardProps) {
     <Link href={`/concerts/${concert.id}`}>
       <div className="group cursor-pointer h-full flex flex-col rounded-2xl border border-zinc-700/50 hover:border-amber-500/30 transition-all duration-300 overflow-hidden hover:shadow-xl hover:shadow-amber-500/5 bg-card">
         {/* Image/Poster Placeholder */}
-        <div className={`relative h-40 sm:h-48 bg-gradient-to-br ${concert.imageGradient} overflow-hidden`}>
+        <div className={`relative h-40 sm:h-48 bg-linear-to-br ${concert.imageGradient} overflow-hidden`}>
           <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center">

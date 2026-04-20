@@ -13,7 +13,7 @@ export default function Home() {
         <div className="absolute inset-0 grid-pattern" />
 
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-amber-500/5 via-transparent to-background" />
+        <div className="absolute inset-0 bg-linear-to-b from-amber-500/5 via-transparent to-background" />
 
         {/* Content */}
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">

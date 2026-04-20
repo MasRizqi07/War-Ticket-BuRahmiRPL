@@ -74,15 +74,7 @@ export default function PaymentPage({ searchParams }: PaymentPageProps) {
 
     if (Object.keys(newErrors).length === 0) {
       // Handle payment
-      console.log('Processing payment:', {
-        fullName,
-        email,
-        phone,
-        nik,
-        paymentMethod: selectedPayment,
-        quantity,
-        totalPrice,
-      })
+      alert('Pembayaran berhasil! (Demo mode)')
     }
   }
 
@@ -140,6 +132,7 @@ export default function PaymentPage({ searchParams }: PaymentPageProps) {
                     value={quantity}
                     onChange={(e) => setQuantity(Math.max(1, Math.min(4, parseInt(e.target.value) || 1)))}
                     className="w-12 text-center bg-zinc-900 border border-zinc-700 rounded-lg text-foreground"
+                    aria-label="Jumlah Tiket"
                   />
                   <button
                     onClick={() => setQuantity(Math.min(4, quantity + 1))}

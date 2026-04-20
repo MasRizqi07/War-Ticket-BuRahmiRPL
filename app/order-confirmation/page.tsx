@@ -87,8 +87,7 @@ export default function OrderConfirmationPage() {
       {/* Confetti Canvas */}
       <canvas
         id="confetti-canvas"
-        className="fixed inset-0 pointer-events-none"
-        style={{ display: showConfetti ? 'block' : 'none' }}
+        className={`fixed inset-0 pointer-events-none ${showConfetti ? 'block' : 'hidden'}`}
       />
 
       <div className="max-w-2xl mx-auto px-4 py-12">

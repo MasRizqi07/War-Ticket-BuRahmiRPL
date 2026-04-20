@@ -4,8 +4,10 @@ import { useState } from 'react'
 import { Navbar } from '@/components/navbar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
 import Link from 'next/link'
 import { Eye, EyeOff, Check, X } from 'lucide-react'
+import { registerSchema, type RegisterForm } from '@/lib/validations'
 
 export default function RegisterPage() {
   const [name, setName] = useState('')
@@ -42,28 +44,28 @@ export default function RegisterPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    const newErrors: Record<string, string> = {}
 
-    if (!name) newErrors.name = 'Nama wajib diisi'
-    if (!email) newErrors.email = 'Email wajib diisi'
-    else if (!email.includes('@')) newErrors.email = 'Email tidak valid'
+    const formData: RegisterForm = {
+      name,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      agreeTerms,
+    }
 
-    if (!phone) newErrors.phone = 'No. HP wajib diisi'
-    else if (!phone.startsWith('+62')) newErrors.phone = 'Format: +62XXXXXXXXX'
+    const result = registerSchema.safeParse(formData)
 
-    if (!password) newErrors.password = 'Password wajib diisi'
-    else if (password.length < 6) newErrors.password = 'Password minimal 6 karakter'
-
-    if (!confirmPassword) newErrors.confirmPassword = 'Konfirmasi password wajib diisi'
-    else if (confirmPassword !== password) newErrors.confirmPassword = 'Password tidak cocok'
-
-    if (!agreeTerms) newErrors.terms = 'Anda harus menyetujui syarat dan ketentuan'
-
-    setErrors(newErrors)
-
-    if (Object.keys(newErrors).length === 0) {
+    if (!result.success) {
+      const newErrors: Record<string, string> = {}
+      result.error.errors.forEach((error) => {
+        newErrors[error.path[0] as string] = error.message
+      })
+      setErrors(newErrors)
+    } else {
+      setErrors({})
       // Handle register
-      console.log('Register:', { name, email, phone, password })
+      alert('Registrasi berhasil! (Demo mode)')
     }
   }
 
